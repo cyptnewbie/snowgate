@@ -491,6 +491,9 @@ fetch('/api/status').then(r=>r.json()).then(s=>{
  $('conn').textContent='connector: '+(Object.keys(s.gateways).length?
   Object.keys(s.gateways).join(', ')+' via gateway (key outside Sprite)':'none discovered yet');});
 loadHistory();loadRules();
+const _demo=new URLSearchParams(location.search).get('demo');
+if(_demo==='go'||_demo==='nogo')example(_demo);
+if(new URLSearchParams(location.search).get('sweater'))document.body.classList.add('sweater');
 </script></body></html>"""
 
 
